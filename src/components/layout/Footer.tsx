@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import logoWhite from "../../assets/logo-white.png";
 import { certificationUrl, mediaUrl } from "../../config/env.ts";
 import { publicCopy } from "../../utils/copy.ts";
 import { Container } from "../ui/Ui.tsx";
@@ -17,8 +18,7 @@ export function Footer({ settings }: { settings?: Record<string, unknown> }) {
       <Container className="grid gap-8 py-8 md:grid-cols-4">
         <div>
           <div className="flex items-center gap-2">
-            {logo ? <img src={logo} alt="" className="h-7 w-auto" width={112} height={28} /> : null}
-            <p className="text-[16px] font-extrabold">{name}</p>
+            <img src={logo || logoWhite} alt={name} className="h-10 w-auto max-h-[44px] object-contain" />
           </div>
           <p className="mt-3 text-[13px] leading-[1.6] text-white/75">
             {publicCopy(settings?.footerDescription, "Wellness education, professional training, and therapist certification.")}

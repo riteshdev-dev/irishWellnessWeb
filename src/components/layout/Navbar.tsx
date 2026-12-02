@@ -1,6 +1,7 @@
 import { Menu, X } from "lucide-react";
 import { memo, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
+import logoAsset from "../../assets/logo.png";
 import { certificationUrl, mediaUrl } from "../../config/env.ts";
 import { publicCopy } from "../../utils/copy.ts";
 import { Container } from "../ui/Ui.tsx";
@@ -24,8 +25,7 @@ export const Navbar = memo(function Navbar({ settings }: { settings?: Record<str
     <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
       <Container className="flex h-[68px] items-center justify-between gap-4">
         <Link to="/" className="flex items-center gap-2 text-ink" onClick={() => setOpen(false)}>
-          {logo ? <img src={logo} alt="" className="h-8 w-auto" width={120} height={32} /> : null}
-          <span className="text-[16px] font-extrabold tracking-[-0.02em]">{name}</span>
+          <img src={logo || logoAsset} alt={name} className="h-10 w-auto max-h-[44px] object-contain" />
         </Link>
         <nav className="hidden items-center gap-5 lg:flex" aria-label="Primary">
           {links.map((link) => (
