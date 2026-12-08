@@ -55,38 +55,103 @@ function PageShell({
 
 export function AboutPage() {
   const { data, error, loading } = useFetch("about", () => websiteApi.about());
+  if (loading) return <LoadingSkeleton variant="cards" />;
   const page = asRecord(data);
+  const introduction = publicCopy(
+    page.introduction,
+    "IRISH Wellness provides wellness education, professional training, and therapist certification.",
+  );
+  const introParagraphs = introduction.split(/\n+/).map((p) => p.trim()).filter(Boolean);
+  const image = publicCopy(page.image);
   const values = asList(page.values).filter((item) => publicCopy(item.title));
+
   return (
-    <PageShell title="About Us" description={publicCopy(page.introduction, "IRISH Wellness provides wellness education, professional training, and therapist certification.")} loading={loading} error={error}>
-      {publicCopy(page.image) ? <SafeImage src={publicCopy(page.image)} alt="" className="mb-6 h-56 w-full rounded-[16px] object-cover" fallback={heroFallback} eager width={1200} height={224} /> : null}
-      <div className="grid gap-6 md:grid-cols-2">
-        <article className="rounded-[15px] border border-line bg-white p-5">
-          <h2 className="text-[18px] font-extrabold">Mission</h2>
-          <p className="mt-2 text-[14px] leading-[1.55] text-muted">{publicCopy(page.mission, "Support professional development through structured training and course-completion certificates.")}</p>
-        </article>
-        <article className="rounded-[15px] border border-line bg-white p-5">
-          <h2 className="text-[18px] font-extrabold">Vision</h2>
-          <p className="mt-2 text-[14px] leading-[1.55] text-muted">{publicCopy(page.vision, "A professional pathway for wellness practitioners seeking education and certification.")}</p>
-        </article>
-      </div>
-      {publicCopy(page.history) ? (
-        <article className="mt-6 rounded-[15px] border border-line bg-white p-5">
-          <h2 className="text-[18px] font-extrabold">History</h2>
-          <p className="mt-2 text-[14px] leading-[1.55] text-muted whitespace-pre-wrap">{publicCopy(page.history)}</p>
-        </article>
-      ) : null}
-      {values.length ? (
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {values.map((item) => (
-            <article key={String(item.title)} className="rounded-[15px] border border-line bg-white p-4">
-              <h3 className="text-[16px] font-extrabold">{publicCopy(item.title)}</h3>
-              <p className="mt-1 text-[13px] text-muted">{publicCopy(item.description)}</p>
-            </article>
-          ))}
-        </div>
-      ) : null}
-    </PageShell>
+    <>
+      <Seo title="About Us | IRISH Wellness" description={introduction} />
+      {error ? (
+        <>
+          <PageHeader title="About Us" description={introduction} />
+          <Section>
+            <ErrorState message={error} />
+          </Section>
+        </>
+      ) : (
+        <>
+          <Section className="border-b border-line bg-white !pt-5 !pb-8 md:!pt-6 md:!pb-10">
+            <div className={image ? "grid items-center gap-8 md:grid-cols-2 md:gap-10 lg:gap-14" : "max-w-3xl"}>
+              <div className="min-w-0">
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-kicker">IRISH Wellness</p>
+                <h1 className="mt-2 text-[32px] font-extrabold leading-[1.15] tracking-[-0.035em] text-ink md:text-[38px]">
+                  About Us
+                </h1>
+                <div className="mt-3 h-[3px] w-12 rounded-full bg-[#cbb17b]" />
+                <div className="mt-4 space-y-3 text-[15px] leading-[1.7] text-[#3f584d]">
+                  {introParagraphs.map((paragraph, index) => (
+                    <p key={index}>{paragraph}</p>
+                  ))}
+                </div>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Button to="/training-programs">Explore Programs</Button>
+                  <Button to="/contact" variant="secondary">Contact Us</Button>
+                </div>
+              </div>
+              {image ? (
+                <div className="w-full overflow-hidden rounded-[18px] border border-line bg-paper p-2 shadow-[0_14px_36px_rgba(23,62,46,0.08)]">
+                  <SafeImage
+                    src={image}
+                    alt="IRISH Wellness"
+                    className="block h-auto w-full rounded-[12px] object-contain"
+                    fallback={heroFallback}
+                    eager
+                  />
+                </div>
+              ) : null}
+            </div>
+          </Section>
+          <Section>
+            <div className="grid gap-6 md:grid-cols-2">
+              <article className="rounded-[15px] border border-line border-t-[3px] border-t-sage bg-white p-6">
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-kicker">Purpose</p>
+                <h2 className="mt-1 text-[20px] font-extrabold text-ink">Mission</h2>
+                <p className="mt-2.5 text-[14px] leading-[1.65] text-[#455e53]">
+                  {publicCopy(page.mission, "Support professional development through structured training and course-completion certificates.")}
+                </p>
+              </article>
+              <article className="rounded-[15px] border border-line border-t-[3px] border-t-[#cbb17b] bg-white p-6">
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-gold">Direction</p>
+                <h2 className="mt-1 text-[20px] font-extrabold text-ink">Vision</h2>
+                <p className="mt-2.5 text-[14px] leading-[1.65] text-[#455e53]">
+                  {publicCopy(page.vision, "A professional pathway for wellness practitioners seeking education and certification.")}
+                </p>
+              </article>
+            </div>
+            {publicCopy(page.history) ? (
+              <article className="mt-6 rounded-[15px] border border-line bg-white p-6">
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-kicker">Background</p>
+                <h2 className="mt-1 text-[20px] font-extrabold text-ink">History</h2>
+                <p className="mt-2.5 text-[14px] leading-[1.65] text-[#455e53] whitespace-pre-wrap">{publicCopy(page.history)}</p>
+              </article>
+            ) : null}
+            {values.length ? (
+              <div className="mt-10">
+                <div className="mb-4">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-kicker">Our Principles</p>
+                  <h2 className="mt-1 text-[22px] font-extrabold tracking-[-0.03em] text-ink">Core Values</h2>
+                </div>
+                <div className="grid gap-4 md:grid-cols-3">
+                  {values.map((item) => (
+                    <article key={String(item.title)} className="rounded-[15px] border border-line bg-white p-5">
+                      <h3 className="text-[16px] font-extrabold text-ink">{publicCopy(item.title)}</h3>
+                      <p className="mt-1.5 text-[13.5px] leading-[1.6] text-[#455e53]">{publicCopy(item.description)}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+          </Section>
+        </>
+      )}
+    </>
   );
 }
 
